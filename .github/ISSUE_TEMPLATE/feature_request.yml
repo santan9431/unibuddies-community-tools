@@ -1,0 +1,9 @@
+name: Feature request
+description: Suggest an improvement for UniBuddies tools
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What student or moderator problem should this solve?
+    validations:
+      required: true
