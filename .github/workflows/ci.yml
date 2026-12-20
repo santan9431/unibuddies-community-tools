@@ -1,0 +1,27 @@
+name: Resource Engine CI
+
+on:
+  push:
+    paths:
+      - "apps/resource-engine/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "apps/resource-engine/**"
+      - ".github/workflows/ci.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/resource-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: apps/resource-engine/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
