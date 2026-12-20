@@ -35,7 +35,7 @@ class ResourceCreate(BaseModel):
     original_url: str = Field(default="", max_length=1000)
 
 def clean(value):
-    return re.sub(r"\\s+", " ", value or "").strip()
+    return re.sub(r"\s+", " ", value or "").strip()
 
 def channel_value(value):
     value = clean(value).lower()
