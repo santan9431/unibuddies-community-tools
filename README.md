@@ -1,59 +1,44 @@
-UniBuddies Community Tools
+# UniBuddies Community Tools
 
-Building technology to make student life easier.
+**Building practical, open tools for student communities.**
 
-UniBuddies is a student-focused community initiative working to make academic resources, learning opportunities and career information more accessible to university students.
+UniBuddies connects students with academic resources and opportunities through a website, Telegram, WhatsApp and Google Drive. This repository is the development home for shared tools supporting those channels.
 
-Our goal is to use technology, automation and artificial intelligence to solve practical problems faced by students and improve how educational communities operate.
+## First product: Resource Engine (MVP)
 
-About UniBuddies
+A self-hostable catalogue for permitted academic resources.
 
-A community of approximately 14,000 students.
+- Upload common academic file types.
+- Save title, subject, institution, course, semester and source channel.
+- Search and filter the catalogue.
+- Download uploaded resources.
+- JSON API for future integrations.
+- SQLite storage for local development.
 
-Presence across 20+ colleges and 2 universities.
+## Run locally
 
-Academic resources, including study materials, previous-year papers and topper notes.
+Requires Python 3.11+.
 
-Resources and opportunities for CAT preparation, internships and career development.
+```bash
+cd apps/resource-engine
+python -m venv .venv
+```
 
-What We Aim to Build
+Activate with `.venv\\Scripts\\Activate.ps1` on Windows PowerShell or `source .venv/bin/activate` on macOS/Linux.
 
-This repository will serve as the development space for technology-driven tools supporting the UniBuddies ecosystem.
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 
-Planned Projects
+Open http://127.0.0.1:8000. API docs: http://127.0.0.1:8000/docs.
 
-Student Resource Automation: Automating resource organisation and categorisation.
+Run tests with `pip install -r requirements-dev.txt && pytest -q`.
 
-Smart Resource Discovery: Helping students find relevant academic materials.
+## Important limitations
 
-Community Automation: Reducing repetitive administrative work.
+This is an early development MVP, not production-ready. It has no authentication, moderator roles, malware scanning, backups, cloud storage or production rate limiting. Telegram, WhatsApp, website and Google Drive connectors are future work, not live integrations.
 
-Document Generation: Creating structured documents and educational resources.
+Do not upload sensitive student data or copyrighted material without distribution permission. Never commit API keys, tokens or private credentials.
 
-AI-Powered Student Tools: Exploring practical AI applications for student productivity.
-
-Technology & Development
-
-We intend to explore:
-
-Python
-
-APIs and integrations
-
-Artificial Intelligence and LLMs
-
-Workflow automation
-
-Web technologies
-
-Open Source
-
-We aim to make suitable tools and utilities available to the wider developer and student community.
-
-Contributions, suggestions and collaboration are welcome as the project develops.
-
-Our Vision
-
-To build a technology-enabled student ecosystem where access to information, learning resources and opportunities becomes simpler, faster and more accessible.
-
-Built with the UniBuddies community.
+See [docs/ROADMAP.md](docs/ROADMAP.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
